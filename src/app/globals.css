@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+
+/* ==========================================================================
+   DESIGN TOKENS
+   Change the palette here once and it updates every Tailwind colour utility
+   (bg-obsidian, text-crimson, border-line...) and every custom CSS rule.
+   ========================================================================== */
+
+:root {
+  /* Colour system */
+  --obsidian: #090909;
+  --carbon: #151515;
+  --charcoal: #1d1d1d;
+  --crimson: #c8102e;
+  --crimson-hot: #e01b3a;
+  /* Luminous crimson reserved for small red text on dark surfaces. Fills,
+     dots and big display accents keep crimson/crimson-hot; at 9–10px those
+     reach only ~3.5–4.2:1, while this clears AA (≥4.5:1) on every panel. */
+  --crimson-ink: #ff3b54;
+  --wine: #3a111a;
+  --ivory: #f2f0ed;
+  /* Palette mid-grey (decorative marks). Small muted text uses --ash-ink,
+     a hair lighter so 9–10px metadata clears WCAG AA (4.5:1) on carbon and
+     charcoal panels; #777777 only reaches ~4.4:1 on obsidian. */
+  --ash: #777777;
+  --ash-ink: #8f8f8f;
+  --smoke: #a7a7a7;
+  --line: #292929;
+
+  /* Layout */
+  --nav-height: 4.75rem;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-carbon: var(--carbon);
+  --color-charcoal: var(--charcoal);
+  --color-crimson: var(--crimson);
+  --color-crimson-hot: var(--crimson-hot);
+  --color-crimson-ink: var(--crimson-ink);
+  --color-wine: var(--wine);
+  --color-ivory: var(--ivory);
+  --color-ash: var(--ash);
+  --color-ash-ink: var(--ash-ink);
+  --color-smoke: var(--smoke);
+  --color-line: var(--line);
+
+  /* Typography: three families, each with one job. */
+  --font-display: var(--font-space-grotesk), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --breakpoint-xs: 28rem;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+html {
+  background-color: var(--obsidian);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11" 1, "ss01" 1;
+}
+
+::selection {
+  background-color: var(--crimson);
+  color: var(--ivory);
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(200, 16, 46, 0.5);
+}
+
+/* A programmatic focus target (used by <main>) should not draw a ring. */
+main:focus {
+  outline: none;
+}
+
+/* Nicer, quieter scrollbar on desktop browsers that support it. */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--obsidian);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2f2f2f;
+    border: 3px solid var(--obsidian);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--crimson);
+  }
+}
+
+/* ==========================================================================
+   SHARED LAYOUT HELPERS
+   ========================================================================== */
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .section-space {
+    padding-block: clamp(6.5rem, 11vw, 11rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 120;
+    transform: translateY(-200%);
+    background: var(--ivory);
+    color: var(--obsidian);
+    padding: 0.8rem 1.1rem;
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: transform 0.25s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* ------------------------------------------------------------------------
+     BUTTONS
+     Rectangular, precise, with a fill that wipes upward on hover.
+     Use <ButtonLink> (ui/Button.tsx) rather than recreating these classes.
+     ------------------------------------------------------------------------ */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 1.05rem 1.3rem 1.05rem 1.45rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.35s ease,
+      border-color 0.35s ease,
+      background-color 0.35s ease;
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translateY(102%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateY(0);
+  }
+
+  .btn-primary {
+    background-color: var(--crimson);
+    color: var(--ivory);
+  }
+
+  .btn-primary::before {
+    background-color: var(--ivory);
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    color: var(--obsidian);
+  }
+
+  .btn-secondary {
+    border-color: #3a3a3a;
+    background-color: rgba(21, 21, 21, 0.4);
+    color: var(--ivory);
+  }
+
+  .btn-secondary::before {
+    background-color: var(--crimson);
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:focus-visible {
+    border-color: var(--crimson);
+    color: var(--ivory);
+  }
+
+  .btn-ghost {
+    padding-inline: 0.25rem;
+    color: var(--ivory);
+    border-color: transparent;
+    border-bottom-color: var(--line);
+  }
+
+  .btn-ghost::before {
+    background-color: var(--crimson);
+  }
+
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    color: var(--ivory);
+    border-bottom-color: var(--crimson);
+  }
+
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn:hover .btn-icon,
+  .btn:focus-visible .btn-icon {
+    transform: translate(3px, -3px);
+  }
+
+  .btn[data-icon="down"]:hover .btn-icon,
+  .btn[data-icon="down"]:focus-visible .btn-icon {
+    transform: translateY(3px);
+  }
+
+  /* Small mono label used for eyebrows and metadata. */
+  .meta {
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Editorial body copy */
+  .body-copy {
+    color: var(--smoke);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  @media (min-width: 768px) {
+    .body-copy {
+      font-size: 1.0625rem;
+    }
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   CSS animations are turned off; JS-driven animations read useReducedMotion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+}

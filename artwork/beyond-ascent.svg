@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Abstract black-and-white study of ascending architectural planes">
+  <defs>
+    <radialGradient id="bg" cx="82%" cy="18%" r="95%">
+      <stop offset="0" stop-color="#8f8f8f"/>
+      <stop offset="0.28" stop-color="#494949"/>
+      <stop offset="0.58" stop-color="#1c1c1c"/>
+      <stop offset="1" stop-color="#070707"/>
+    </radialGradient>
+    <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topBright" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#d2d2d2"/>
+      <stop offset="0.55" stop-color="#f0f0f0"/>
+      <stop offset="1" stop-color="#fbfbfb"/>
+    </linearGradient>
+    <linearGradient id="topMid" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c9c9c"/>
+      <stop offset="0.6" stop-color="#cfcfcf"/>
+      <stop offset="1" stop-color="#ececec"/>
+    </linearGradient>
+    <linearGradient id="frontFar" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#9c9c9c"/>
+      <stop offset="0.55" stop-color="#767676"/>
+      <stop offset="1" stop-color="#5a5a5a"/>
+    </linearGradient>
+    <linearGradient id="frontMid" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#6c6c6c"/>
+      <stop offset="0.5" stop-color="#404040"/>
+      <stop offset="1" stop-color="#242424"/>
+    </linearGradient>
+    <linearGradient id="frontNear" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#3d3d3d"/>
+      <stop offset="0.52" stop-color="#1c1c1c"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="sideFar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4d4d4d"/>
+      <stop offset="1" stop-color="#262626"/>
+    </linearGradient>
+    <linearGradient id="sideNear" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.3"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="48%" cy="52%" r="76%">
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.76"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="23" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <!-- Hazy sky -->
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <circle cx="1390" cy="200" r="330" fill="url(#bloom)"/>
+  <circle cx="1390" cy="200" r="112" fill="#f4f4f4" opacity="0.75" filter="url(#soft)"/>
+
+  <!-- Distant floating planes -->
+  <polygon points="0,392 392,238 772,334 380,488" fill="#ffffff" opacity="0.07"/>
+  <polygon points="380,488 772,334 772,344 380,498" fill="#000000" opacity="0.35"/>
+  <path d="M0 392L392 238L772 334" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M300 176H1600" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M0 560H1600" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+
+  <!-- Step 06 (farthest, highest) -->
+  <g>
+    <polygon points="1720,183 1790,131 1790,251 1720,303" fill="url(#sideFar)"/>
+    <polygon points="1390,235 1460,183 1790,183 1720,235" fill="url(#topMid)" opacity="0.75"/>
+    <rect x="1390" y="235" width="330" height="120" fill="url(#frontFar)" opacity="0.78"/>
+    <rect x="1390" y="235" width="330" height="120" fill="url(#glaze)"/>
+    <path d="M1390 235H1720" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Step 05 -->
+  <g>
+    <polygon points="1555,240 1637,180 1637,330 1555,390" fill="url(#sideFar)"/>
+    <polygon points="1235,300 1317,240 1637,240 1555,300" fill="url(#topMid)"/>
+    <rect x="1235" y="300" width="320" height="150" fill="url(#frontFar)"/>
+    <rect x="1235" y="300" width="320" height="150" fill="url(#glaze)" opacity="0.7"/>
+    <path d="M1235 300H1555" stroke="#ffffff" stroke-opacity="0.6" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Step 04 -->
+  <g>
+    <polygon points="1380,315 1476,245 1476,425 1380,495" fill="url(#sideFar)"/>
+    <polygon points="1050,385 1146,315 1476,315 1380,385" fill="url(#topMid)"/>
+    <rect x="1050" y="385" width="330" height="180" fill="url(#frontMid)" opacity="0.92"/>
+    <polygon points="1050,385 1380,385 1380,470 1050,430" fill="#ffffff" opacity="0.08"/>
+    <rect x="1050" y="385" width="330" height="180" fill="url(#glaze)" opacity="0.7"/>
+    <path d="M1050 385H1380" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Step 03 -->
+  <g>
+    <polygon points="1180,410 1290,330 1290,540 1180,620" fill="url(#sideNear)"/>
+    <polygon points="840,490 950,410 1290,410 1180,490" fill="url(#topBright)" opacity="0.82"/>
+    <rect x="840" y="490" width="340" height="210" fill="url(#frontMid)"/>
+    <polygon points="840,490 1180,490 1180,585 840,545" fill="#ffffff" opacity="0.07"/>
+    <rect x="840" y="490" width="340" height="210" fill="url(#glaze)" opacity="0.55"/>
+    <path d="M840 490H1180" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Step 02 -->
+  <g>
+    <polygon points="960,523 1086,431 1086,676 960,768" fill="url(#sideNear)"/>
+    <polygon points="590,615 716,523 1086,523 960,615" fill="url(#topBright)"/>
+    <rect x="590" y="615" width="370" height="245" fill="url(#frontMid)"/>
+    <polygon points="590,615 960,615 960,700 590,668" fill="#ffffff" opacity="0.06"/>
+    <rect x="590" y="615" width="370" height="245" fill="url(#glaze)" opacity="0.5"/>
+    <rect x="590" y="606" width="370" height="9" fill="#000000" opacity="0.35"/>
+    <path d="M590 615H960" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.5" fill="none"/>
+    <path d="M960 615L1086 523" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Step 01 (nearest) -->
+  <g>
+    <polygon points="690,652 840,544 840,834 690,942" fill="url(#sideNear)"/>
+    <polygon points="230,760 380,652 840,652 690,760" fill="url(#topBright)"/>
+    <rect x="230" y="760" width="460" height="290" fill="url(#frontNear)"/>
+    <polygon points="230,760 690,760 690,860 230,812" fill="#ffffff" opacity="0.055"/>
+    <rect x="230" y="760" width="460" height="290" fill="url(#glaze)"/>
+    <rect x="230" y="749" width="460" height="11" fill="#000000" opacity="0.4"/>
+    <path d="M230 760H690" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.75" fill="none"/>
+    <path d="M690 760L840 652" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1.75" fill="none"/>
+    <rect x="230" y="760" width="3" height="290" fill="#ffffff" opacity="0.16"/>
+  </g>
+
+  <!-- Foreground shadow -->
+  <polygon points="0,1000 230,1000 230,940 0,1000" fill="#000000" opacity="0.5"/>
+
+  <!-- Grade -->
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.14"/>
+</svg>

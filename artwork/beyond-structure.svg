@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-label="Abstract black-and-white study of a concrete monolith cut by light">
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="18%" r="96%">
+      <stop offset="0" stop-color="#666666"/>
+      <stop offset="0.32" stop-color="#2f2f2f"/>
+      <stop offset="0.68" stop-color="#131313"/>
+      <stop offset="1" stop-color="#070707"/>
+    </radialGradient>
+    <linearGradient id="shaft" x1="0.85" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="frontLit" x1="0.15" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#e6e6e6"/>
+      <stop offset="0.4" stop-color="#b8b8b8"/>
+      <stop offset="1" stop-color="#6c6c6c"/>
+    </linearGradient>
+    <linearGradient id="frontShade" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#4a4a4a"/>
+      <stop offset="0.45" stop-color="#262626"/>
+      <stop offset="1" stop-color="#0d0d0d"/>
+    </linearGradient>
+    <linearGradient id="sideFace" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="0.5" stop-color="#0b0b0b"/>
+      <stop offset="1" stop-color="#191919"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0.1" y1="1" x2="0.95" y2="0">
+      <stop offset="0" stop-color="#d2d2d2"/>
+      <stop offset="0.55" stop-color="#8a8a8a"/>
+      <stop offset="1" stop-color="#565656"/>
+    </linearGradient>
+    <linearGradient id="beamFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#343434"/>
+      <stop offset="0.5" stop-color="#8f8f8f"/>
+      <stop offset="1" stop-color="#e0e0e0"/>
+    </linearGradient>
+    <linearGradient id="beamTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bdbdbd"/>
+      <stop offset="1" stop-color="#f3f3f3"/>
+    </linearGradient>
+    <linearGradient id="fgFront" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#3c3c3c"/>
+      <stop offset="0.45" stop-color="#191919"/>
+      <stop offset="1" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="fgTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f8f8f"/>
+      <stop offset="0.65" stop-color="#cfcfcf"/>
+      <stop offset="1" stop-color="#efefef"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171717"/>
+      <stop offset="1" stop-color="#040404"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="74%">
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="softSmall" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="frontClip">
+      <rect x="320" y="350" width="450" height="1050"/>
+    </clipPath>
+    <clipPath id="fgClip">
+      <rect x="-20" y="1150" width="450" height="360"/>
+    </clipPath>
+  </defs>
+
+  <!-- Dark studio sky -->
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+
+  <!-- Diagonal light shaft from upper right -->
+  <polygon points="930,0 1200,0 1200,90 540,1500 170,1500" fill="url(#shaft)" filter="url(#soft)"/>
+  <circle cx="1030" cy="210" r="230" fill="#ffffff" opacity="0.1" filter="url(#soft)"/>
+
+  <!-- Floor -->
+  <rect x="0" y="1210" width="1200" height="290" fill="url(#floor)"/>
+  <ellipse cx="670" cy="1135" rx="430" ry="46" fill="#000000" opacity="0.55" filter="url(#soft)"/>
+
+  <!-- Main monolith: side and top faces -->
+  <polygon points="770,350 900,270 900,1320 770,1400" fill="url(#sideFace)"/>
+  <polygon points="320,350 450,270 900,270 770,350" fill="url(#topFace)"/>
+
+  <!-- Main monolith: front face with diagonal light/shadow split -->
+  <g clip-path="url(#frontClip)">
+    <rect x="320" y="350" width="450" height="1050" fill="url(#frontShade)"/>
+    <polygon points="320,350 770,350 770,840 505,1400 320,1400" fill="url(#frontLit)"/>
+
+    <!-- Soft cast shadow from the cantilever beam -->
+    <polygon points="320,760 770,820 770,900 320,880" fill="#000000" opacity="0.16"/>
+
+    <!-- Architectural reveals -->
+    <rect x="320" y="1016" width="450" height="9" fill="#080808" opacity="0.55"/>
+    <rect x="320" y="1025" width="450" height="2" fill="#ffffff" opacity="0.12"/>
+    <rect x="352" y="392" width="3" height="980" fill="#ffffff" opacity="0.14"/>
+    <rect x="392" y="520" width="150" height="6" fill="#000000" opacity="0.2"/>
+    <rect x="392" y="548" width="92" height="6" fill="#000000" opacity="0.16"/>
+
+    <!-- Narrow light slit -->
+    <rect x="650" y="424" width="52" height="336" fill="#ffffff" opacity="0.2" filter="url(#soft)"/>
+    <rect x="670" y="436" width="12" height="312" fill="#fbfbfb"/>
+  </g>
+
+  <!-- Edge highlights -->
+  <path d="M320 350H770" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+  <path d="M770 350L900 270" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" fill="none"/>
+  <path d="M320 350V1400" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2" fill="none"/>
+
+  <!-- Cantilever beam crossing the side face -->
+  <ellipse cx="1000" cy="800" rx="240" ry="44" fill="#000000" opacity="0.4" filter="url(#soft)"/>
+  <polygon points="760,690 870,624 1200,624 1200,690" fill="url(#beamTop)"/>
+  <rect x="760" y="690" width="440" height="68" fill="url(#beamFront)"/>
+  <rect x="760" y="758" width="440" height="8" fill="#000000" opacity="0.42"/>
+  <path d="M760 690H1200" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5" fill="none"/>
+
+  <!-- Foreground slab (left) -->
+  <polygon points="430,1150 510,1090 510,1480 430,1512" fill="#0b0b0b"/>
+  <polygon points="-20,1150 80,1090 510,1090 430,1150" fill="url(#fgTop)"/>
+  <g clip-path="url(#fgClip)">
+    <rect x="-20" y="1150" width="450" height="360" fill="url(#fgFront)"/>
+    <polygon points="-20,1150 180,1150 40,1512 -20,1512" fill="#ffffff" opacity="0.05"/>
+    <rect x="244" y="1150" width="2" height="360" fill="#000000" opacity="0.55"/>
+    <rect x="-20" y="1264" width="450" height="3" fill="#ffffff" opacity="0.08"/>
+  </g>
+  <path d="M-20 1150H430" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" fill="none"/>
+  <path d="M430 1150L510 1090" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+
+  <!-- Low plinth far right -->
+  <polygon points="930,1244 1000,1206 1000,1352 930,1392" fill="#0c0c0c"/>
+  <polygon points="880,1282 950,1244 1020,1244 950,1282" fill="#6f6f6f"/>
+  <rect x="880" y="1282" width="70" height="110" fill="#1d1d1d"/>
+
+  <!-- Ground pooling light and contact shadow -->
+  <ellipse cx="420" cy="1420" rx="360" ry="50" fill="#000000" opacity="0.55" filter="url(#soft)"/>
+  <ellipse cx="640" cy="1408" rx="120" ry="16" fill="#ffffff" opacity="0.08" filter="url(#softSmall)"/>
+
+  <!-- Grade -->
+  <rect width="1200" height="1500" fill="url(#vignette)"/>
+  <rect width="1200" height="1500" filter="url(#grain)" opacity="0.14"/>
+</svg>
