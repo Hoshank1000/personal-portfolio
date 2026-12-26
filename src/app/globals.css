@@ -17,7 +17,7 @@
   /* Luminous crimson reserved for small red text on dark surfaces. Fills,
      dots and big display accents keep crimson/crimson-hot; at 9–10px those
      reach only ~3.5–4.2:1, while this clears AA (≥4.5:1) on every panel. */
-  --crimson-ink: #ff3b54;
+  --crimson-ink: #ff415b;
   --wine: #3a111a;
   --ivory: #f2f0ed;
   /* Palette mid-grey (decorative marks). Small muted text uses --ash-ink,

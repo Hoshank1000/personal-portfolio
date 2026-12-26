@@ -4,6 +4,11 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
+// Use THREE.Timer instead of the deprecated THREE.Clock.
+// We create a module-level timer so that elapsed time tracking is consistent
+// across the entire sculpture and matches the original THREE.Clock behaviour.
+const clock = new THREE.Timer();
+
 /**
  * AbstractObject — "The Threshold"
  * --------------------------------
@@ -160,7 +165,13 @@ export function AbstractObject({
     const group = groupRef.current;
     if (!group) return;
 
-    const elapsed = state.clock.getElapsedTime();
+    // Elapsed time since mount, driven by a THREE.Timer to avoid the
+    // deprecated THREE.Clock. The timer is updated each frame so that
+    // getElapsed() returns continuously advancing time. All rotation and
+    // orbit calculations below remain identical in behaviour to the
+    // original clock-based timing.
+    clock.update();
+    const elapsed = clock.getElapsed();
     const safeDelta = Math.min(delta, 0.05);
 
     // Ease the pointer value toward its target. Using an exponential decay

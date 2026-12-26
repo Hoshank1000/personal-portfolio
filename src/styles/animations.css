@@ -331,6 +331,11 @@
 }
 
 .tilt-card[data-tilting="true"] {
+  /* Use a short linear transition (0.12s) when the card is actively tilting
+     under pointer control: this gives an immediate, predictable response to
+     mouse movement without the damping of the cubic‑bezier ease. The normal
+     0.55s cubic‑bezier exit animation applies when the pointer leaves the
+     card area. */
   transition:
     transform 0.12s linear,
     border-color 0.4s ease;
