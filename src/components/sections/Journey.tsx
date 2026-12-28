@@ -247,7 +247,7 @@ export function Journey() {
                           </span>
 
                           <span
-                            className={`mt-1 grid h-8 w-8 shrink-0 place-items-center border transition-all duration-500 ${
+                            className={`journey-plus mt-1 grid h-8 w-8 shrink-0 place-items-center border ${
                               isActive
                                 ? "rotate-45 border-crimson bg-crimson text-ivory"
                                 : "border-line text-smoke group-hover:border-smoke"

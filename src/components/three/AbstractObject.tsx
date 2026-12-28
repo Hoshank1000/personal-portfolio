@@ -4,11 +4,6 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-// Use THREE.Timer instead of the deprecated THREE.Clock.
-// We create a module-level timer so that elapsed time tracking is consistent
-// across the entire sculpture and matches the original THREE.Clock behaviour.
-const clock = new THREE.Timer();
-
 /**
  * AbstractObject — "The Threshold"
  * --------------------------------
@@ -133,6 +128,9 @@ export function AbstractObject({
   // Pointer target (-1..1 on each axis) and the smoothed value we render with.
   const pointerTarget = useRef({ x: 0, y: 0 });
   const pointerSmooth = useRef({ x: 0, y: 0 });
+  // Idle phase accumulated from active frames only, so pausing the render loop
+  // (off-screen) does not jump the sculpture forward when it resumes.
+  const elapsedRef = useRef(0);
 
   const geometries = useMemo(
     () => FRAME_SPECS.map((spec) => createFrameGeometry(spec, lowQuality)),
@@ -161,26 +159,29 @@ export function AbstractObject({
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, [reducedMotion]);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     const group = groupRef.current;
     if (!group) return;
 
-    // Elapsed time since mount, driven by a THREE.Timer to avoid the
-    // deprecated THREE.Clock. The timer is updated each frame so that
-    // getElapsed() returns continuously advancing time. All rotation and
-    // orbit calculations below remain identical in behaviour to the
-    // original clock-based timing.
-    clock.update();
-    const elapsed = clock.getElapsed();
+    // Clamp the frame delta so a long gap (such as waking after the hero was
+    // off-screen) cannot advance the idle phase by the whole pause duration.
     const safeDelta = Math.min(delta, 0.05);
 
-    // Ease the pointer value toward its target. Using an exponential decay
-    // makes the smoothing feel the same at 60Hz, 120Hz or lower frame rates.
-    const ease = 1 - Math.exp(-safeDelta * 2.8);
-    pointerSmooth.current.x +=
-      (pointerTarget.current.x - pointerSmooth.current.x) * ease;
-    pointerSmooth.current.y +=
-      (pointerTarget.current.y - pointerSmooth.current.y) * ease;
+    // Reduced motion holds one deterministic pose at phase 0; normal motion
+    // accumulates elapsed time only from rendered frames.
+    const elapsed = reducedMotion
+      ? 0
+      : (elapsedRef.current += safeDelta);
+
+    if (!reducedMotion) {
+      // Ease the pointer value toward its target. Using an exponential decay
+      // makes the smoothing feel the same at 60Hz, 120Hz or lower frame rates.
+      const ease = 1 - Math.exp(-safeDelta * 2.8);
+      pointerSmooth.current.x +=
+        (pointerTarget.current.x - pointerSmooth.current.x) * ease;
+      pointerSmooth.current.y +=
+        (pointerTarget.current.y - pointerSmooth.current.y) * ease;
+    }
 
     const compactView = size.width < 520;
     const baseY = compactView ? -0.24 : -0.4;

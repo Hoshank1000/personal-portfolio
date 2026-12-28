@@ -246,7 +246,7 @@
   display: grid;
   place-items: center;
   opacity: 0.95;
-  transition: opacity 0.8s ease;
+  transition: opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hero-fallback[data-hidden="true"] {
@@ -570,6 +570,14 @@
   cursor: pointer;
 }
 
+.journey-plus {
+  transition:
+    rotate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
 .journey-period {
   color: var(--ash-ink);
   transition: color 0.3s ease;
@@ -861,7 +869,8 @@
     transform: none !important;
   }
 
-  .hero-canvas-layer {
+  .hero-canvas-layer,
+  .hero-fallback {
     transition-duration: 0.01ms;
   }
 
