@@ -865,3 +865,5 @@
     transition-duration: 0.01ms;
   }
 }
+\n  .art-image {\n    transition: none !important;\n  }\n  .art-plate:hover .art-image {\n    transform: none !important;\n    filter: grayscale(1) contrast(1.06) !important;\n  }\n  .art-plate:hover .art-caption-index {\n    color: inherit !important;\n  }\n 
+ 
