@@ -62,8 +62,8 @@ export function About() {
               size="compact"
               title={
                 <>
-                  <span className="block">NOT A CV.</span>
-                  <span className="block text-smoke/65">A TRAJECTORY.</span>
+                  <span className="block">I&apos;M</span>
+                  <span className="block text-smoke/65">{siteConfig.name}.</span>
                 </>
               }
             />

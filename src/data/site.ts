@@ -78,16 +78,17 @@ export const siteConfig = {
      */
     portrait: null as AboutPortrait | null,
     /*
-     * Four short paragraphs: why several disciplines, how I learn, what draws
-     * me to business/finance and technology/AI, and what I want to build.
-     * "{name}" is replaced with siteConfig.name. No personal experiences are
-     * assumed here — add real specifics only when they are true for you.
+     * Six short paragraphs: curiosity and how things work, the intersection of
+     * interests, exploring beyond one discipline, approach, and documenting the
+     * process. "{name}" is replaced with siteConfig.name.
      */
     paragraphs: [
-      "I'm {name}. I like understanding how things work — why a business makes money, why a system breaks, why one tool spreads and another doesn't — and then seeing whether I can turn that understanding into something practical.",
-      "I learn best by following questions rather than one fixed syllabus. I read and ask until I have a rough view, then test it with a small build, a spreadsheet or a prototype. Sometimes the idea holds; often it changes shape. Either way, making something tangible teaches me more than collecting theory.",
-      "Business and finance interest me because they explain how decisions actually get made: where money goes, how value is created and why some ideas scale while others stall. Technology and AI interest me from the other side, as leverage — tools that remove friction, improve decisions and let small teams do more.",
-      "My interest is in the overlap. Business sense, financial thinking, technical fluency and creativity are more useful together than apart, and I want to build projects that prove it. I'm still early in that journey, and this site is where I document the process honestly.",
+      "I'm interested in how things work, why they work, and how they can be made better.",
+      "My interests sit at the intersection of business, finance, technology and creative thinking. Different fields, but connected by one curiosity: understanding how ideas turn into systems, how decisions shape outcomes, and how something can be built from an initial thought.",
+      "I like exploring beyond a single discipline. I study business and finance, experiment with technology, explore new ways of thinking, and look for opportunities to turn what I learn into something practical.",
+      "My approach is simple: stay curious, question assumptions, understand the fundamentals, experiment, and keep improving.",
+      "I'm not here to present a finished version of myself. I'm here to document the process of becoming more capable, one idea, one experiment and one system at a time.",
+      "This is a space for what I'm learning, what I'm exploring, and what I'm building along the way.",
     ],
     currentFocus: [
       "Business models & finance fundamentals",
@@ -95,8 +96,7 @@ export const siteConfig = {
       "Web development & digital products",
       "Small experiments that test an idea",
     ],
-    sideNote:
-      "I'm less interested in choosing one lane than in understanding how the lanes connect.",
+    sideNote: "Curiosity that turns into capability.",
   },
 
   contact: {
