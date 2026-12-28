@@ -275,8 +275,8 @@ The `beyondNotes` array in `src/data/beyond.ts` holds three short notes about ho
 
 Search for these values before deploying:
 
-- [ ] `siteConfig.name` — currently `"Your Name"` (`src/data/site.ts`); also appears in metadata and JSON-LD automatically.
-- [ ] `siteConfig.wordmark` — currently `"YN"` (navbar, mobile menu, footer).
+- [x] `siteConfig.name` — set to `"Hoshank"` (`src/data/site.ts`); also appears in metadata and JSON-LD automatically.
+- [x] `siteConfig.wordmark` — set to `"Hoshank"` (navbar, mobile menu, footer).
 - [ ] `siteConfig.email` — currently `"hello@yourdomain.com"`; update `socials[0]` in the same file to match.
 - [ ] `siteConfig.siteUrl` — currently `"https://yourdomain.com"` (used for metadata base and canonical/OG URLs).
 - [ ] `siteConfig.location` — currently `"Your City, Country"`.

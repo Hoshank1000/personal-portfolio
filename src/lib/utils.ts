@@ -9,7 +9,7 @@ export function cn(
   return classes.filter(Boolean).join(" ");
 }
 
-/** Replaces {placeholders} in content strings, e.g. "{name}" → "Your Name". */
+/** Replaces {placeholders} in content strings, e.g. "{name}" → "Hoshank". */
 export function formatCopy(
   text: string,
   values: Record<string, string>,

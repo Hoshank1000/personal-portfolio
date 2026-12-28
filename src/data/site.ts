@@ -37,15 +37,15 @@ export type SocialLink = {
 
 export const siteConfig = {
   /** Shown in metadata, the footer and the introduction. */
-  name: "Your Name",
-  /** Two-letter monogram used in the navigation and footer. */
-  wordmark: "YN",
+  name: "Hoshank",
+  /** Wordmark shown in the navigation and footer. */
+  wordmark: "Hoshank",
   /** Replace with your real domain before deploying. */
   siteUrl: "https://yourdomain.com",
   email: "hello@yourdomain.com",
   location: "Your City, Country",
   description:
-    "The personal portfolio of Your Name — a multidisciplinary learner exploring the intersection of business, finance, technology, AI, creativity and entrepreneurship through practical projects.",
+    "The personal portfolio of Hoshank — a multidisciplinary learner exploring the intersection of business, finance, technology, AI, creativity and entrepreneurship through practical projects.",
 
   hero: {
     eyebrow: "Portfolio / Vol. 01",
