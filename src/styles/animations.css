@@ -864,6 +864,17 @@
   .hero-canvas-layer {
     transition-duration: 0.01ms;
   }
+
+  .art-image {
+    transition: none !important;
+  }
+
+  .art-plate:hover .art-image {
+    transform: none !important;
+    filter: grayscale(1) contrast(1.06) !important;
+  }
+
+  .art-plate:hover .art-caption-index {
+    color: inherit !important;
+  }
 }
-\n  .art-image {\n    transition: none !important;\n  }\n  .art-plate:hover .art-image {\n    transform: none !important;\n    filter: grayscale(1) contrast(1.06) !important;\n  }\n  .art-plate:hover .art-caption-index {\n    color: inherit !important;\n  }\n 
- 
