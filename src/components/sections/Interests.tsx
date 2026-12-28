@@ -11,7 +11,7 @@ import { cn, formatIndex } from "@/lib/utils";
 const section = getSection("explore");
 
 /* --------------------------------------------------------------------------
-   THREE ILLUSTRATIONS
+   FOUR ILLUSTRATIONS
    Each panel gets a bespoke vector composition instead of a stock icon.
    Wrapper <g> elements keep fixed rotation attributes while inner
    "art-shift-*" groups can be animated safely with CSS transforms.
@@ -374,9 +374,85 @@ function BusinessArt() {
   );
 }
 
+function HumanArt() {
+  return (
+    <svg
+      viewBox="0 0 360 300"
+      className="interest-art h-full w-full overflow-visible"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g transform="translate(180 146)">
+        <g className="art-shift-a">
+          <circle r="108" stroke="#302d2d" strokeWidth="1" strokeDasharray="2 8" />
+          <circle r="84" stroke="#2a2727" strokeWidth="1" />
+          <path d="M-132 0H132" stroke="#343131" strokeWidth="1" strokeDasharray="2 8" />
+        </g>
+
+        <g className="art-shift-b">
+          <circle r="78" stroke="#3c3838" strokeWidth="1" />
+          <circle
+            r="78"
+            stroke="#77706d"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="300 491"
+            transform="rotate(-90)"
+          />
+          <circle r="60" stroke="#322f2f" strokeWidth="1" />
+          <circle
+            r="60"
+            stroke="#c8102e"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="190 377"
+            transform="rotate(30)"
+          />
+          <circle r="42" stroke="#3c3838" strokeWidth="1" />
+          <circle
+            r="42"
+            stroke="#f2f0ed"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeDasharray="88 264"
+            transform="rotate(-60)"
+            opacity="0.7"
+          />
+        </g>
+
+        <g className="art-shift-c">
+          <path
+            d="M-132 20H-76L-56 -22L-34 56L-12 0L8 20H132"
+            stroke="#e01b3a"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="-76" cy="20" r="3" fill="#f2f0ed" />
+          <circle cx="132" cy="20" r="4" fill="#c8102e" stroke="#ff8192" strokeWidth="1" />
+        </g>
+
+        <g
+          fill="#8d8784"
+          fontFamily="monospace"
+          fontSize="9"
+          letterSpacing="2.5"
+        >
+          <text x="-132" y="126">HABIT</text>
+          <text x="84" y="126" fill="#e01b3a">
+            PROGRESS
+          </text>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 function InterestArt({ type }: { type: Interest["visual"] }) {
   if (type === "stack") return <TechnologyArt />;
   if (type === "network") return <SystemsArt />;
+  if (type === "pulse") return <HumanArt />;
   return <BusinessArt />;
 }
 
@@ -396,10 +472,11 @@ function InterestPanel({
 
   const layoutClass = "min-h-[520px] md:col-span-1";
 
-  // At md+ each card is one column of a three-column grid, so the single-word
-  // titles scale with the viewport instead of overflowing the card padding.
+  // At md each card is one column of a two-column grid; at xl the grid switches
+  // to four columns, so the longer titles scale down to stay inside the card
+  // padding without changing the display typography.
   const titleSizeClass =
-    "text-[clamp(2.5rem,4.7vw,4.7rem)] md:text-[clamp(1.55rem,calc(5vw_-_0.85rem),3.65rem)]";
+    "text-[clamp(2.5rem,4.7vw,4.7rem)] md:text-[clamp(1.55rem,calc(5vw_-_1.1rem),3.65rem)] xl:text-[clamp(1.45rem,2.25vw,2.05rem)]";
 
   /**
    * Pointer-driven light + a small 3D tilt.
@@ -504,9 +581,10 @@ function InterestPanel({
 /**
  * SECTION 03 — EXPLORE / AREAS OF INTEREST
  * ----------------------------------------
- * Three equal cards, one per lens (Technology, AI & Systems, Business).
+ * Four equal cards, one per lens (Business & Strategy, Finance & Wealth,
+ * Technology & Innovation, Human Performance).
  * Each card has the same anatomy: number, kicker, illustration, title,
- * description and four specific areas of interest. They read as three
+ * description and four specific areas of interest. They read as four
  * interconnected parts of one multidisciplinary identity — no card is
  * visually dominant.
  *
@@ -529,7 +607,7 @@ export function Interests() {
             size="compact"
             title={
               <>
-                <span className="block">THREE LENSES.</span>
+                <span className="block">FOUR LENSES.</span>
                 <span className="block text-smoke/65">ONE WAY OF THINKING.</span>
               </>
             }
@@ -537,14 +615,15 @@ export function Interests() {
 
           <Reveal delay={0.16} className="lg:col-span-4 lg:col-start-5 lg:pb-2">
             <p className="body-copy max-w-[46ch]">
-              I don&apos;t see technology, intelligent systems and business as
-              separate rooms. They are connected parts of one question: how do
-              you turn an idea into something that works?
+              I don&apos;t see business, finance, technology and human
+              performance as separate rooms. They are connected ways of
+              understanding how things work, how people improve and how ideas
+              become practical.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-3 md:gap-6">
+        <div className="mt-5 grid grid-cols-1 gap-4 md:mt-12 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
           {interests.map((interest, index) => (
             <InterestPanel key={interest.title} interest={interest} index={index} />
           ))}
