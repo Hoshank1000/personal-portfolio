@@ -283,6 +283,7 @@ function validateProjects(errors: string[]): void {
       );
     }
 
+    checkOptionalString(project.role, `${label}.role`, errors);
     checkOptionalString(project.idea, `${label}.idea`, errors);
     checkOptionalString(project.challenge, `${label}.challenge`, errors);
     checkOptionalString(project.statusNote, `${label}.statusNote`, errors);

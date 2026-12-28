@@ -147,7 +147,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const facts = [
     { label: "Year", value: project.year },
     { label: "Status", value: project.status },
-    { label: "Discipline", value: project.category },
+    project.role
+      ? { label: "Role", value: project.role }
+      : { label: "Discipline", value: project.category },
     ...(hasTools
       ? [
           {

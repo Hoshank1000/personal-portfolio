@@ -10,6 +10,7 @@
  *   slug, title, category, year, overview, status
  *
  * Optional case-study sections (each renders only when provided):
+ *   role             — what you did on the project (shown in the fact strip)
  *   idea             — the original idea or starting question
  *   challenge        — the problem or creative challenge it set out to solve
  *   approach         — what you actually did, one line per step
@@ -58,6 +59,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
+  role?: string;
   year: string;
   overview: string;
   status: ProjectStatus;
@@ -82,21 +84,23 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "this-portfolio",
-    title: "Field Notes — This Portfolio",
-    category: "Digital Experience / Web Development",
+    title: "Field Notes — Personal Portfolio",
+    category: "Self-initiated Project / Web Development",
+    role: "Design, frontend development and writing",
     year: "2026",
     overview:
-      "A cinematic personal portfolio built from scratch to explore interface design, motion and 3D on the web. It is a place to document the journey — and the first real proof of the work it describes.",
+      "A self-initiated personal portfolio built from scratch to establish a professional digital identity, explore modern frontend development and experiment with AI-assisted development workflows. It brings design, interaction and technology together in a maintainable, expandable site that documents what I am learning.",
     idea:
-      "I wanted a personal site that felt like a set of field notes rather than a template: dark, editorial and quietly cinematic, with space to think in public while I learn across business, finance, technology and AI. Instead of padding the page with things I haven't done yet, the site itself would be the first real project — evidence of how I approach an idea from concept to build.",
+      "I wanted a self-initiated personal site that felt like a set of field notes rather than a template: dark, editorial and quietly cinematic, with room to document what I am learning across business, finance, technology and human performance. Instead of padding the page with things I haven't done yet, the site itself would be the first real project — a way to establish a professional digital identity while learning how design, interaction and technology come together.",
     challenge:
-      "Most personal portfolios start from the same templates and end up looking interchangeable. I wanted a digital home with its own point of view that still stayed fast, readable and accessible. The hard part was holding two things at once: a cinematic hero with a real-time 3D sculpture, and a content system simple enough to update as new projects and chapters are added — without the visuals getting in the way of the words.",
+      "Most personal portfolios start from the same templates and end up looking interchangeable. I wanted a professional digital home with its own point of view that still stayed fast, readable and accessible. The hard part was holding several things at once: a cinematic hero with a real-time 3D sculpture, a content system simple enough to expand as new projects are added, and an AI-assisted workflow that stayed deliberate rather than automatic — without letting the visuals get in the way of the words.",
     approach: [
       "Set the creative direction — “Field Notes from an Unfinished System”: near-black surfaces, ivory type, a single crimson accent and generous negative space.",
       "Mapped the story into eight sections, from hero and about to explore, work, journey, four working themes, off-screen creative work and contact.",
-      "Built the frontend with Next.js, React, TypeScript and Tailwind CSS, keeping projects, chapters and other repeatable content in typed data files.",
-      "Created the hero sculpture procedurally in Three.js and React Three Fiber, with a procedural studio environment instead of downloaded assets.",
-      "Added motion with Motion, then refined the responsive layout, keyboard navigation, reduced-motion and no-JavaScript behaviour, and a WebGL fallback for the sculpture.",
+      "Built the frontend with Next.js, React, TypeScript and Tailwind CSS, keeping projects, chapters and other repeatable content in typed data files so the site can grow without a redesign or a CMS.",
+      "Created the hero sculpture procedurally in Three.js and React Three Fiber, with a procedural studio environment and an SVG fallback instead of downloaded assets.",
+      "Used AI-assisted development workflows to explore implementation options and move through revisions faster, then reviewed, tested and refined the changes against the design, content and existing behaviour.",
+      "Added motion with Motion and refined responsive layout, keyboard navigation, reduced-motion behaviour, no-JavaScript fallbacks and a WebGL fallback, checking each change with typechecking, production builds and browser tests.",
     ],
     designDecisions: [
       {
@@ -113,7 +117,7 @@ export const projects: Project[] = [
       },
       {
         title: "Copy as typed data",
-        text: "Projects, timeline chapters and interests live in small TypeScript files. Adding a project creates its case-study page automatically, so the site can grow without a redesign or a CMS.",
+        text: "Projects, timeline chapters and interests live in small TypeScript files and are validated at build time. Adding a project creates its case-study page automatically, so the site can grow without a redesign or a CMS.",
       },
     ],
     tools: [
@@ -143,25 +147,29 @@ export const projects: Project[] = [
         title: "Writing is part of building",
         text: "Rewriting the copy mattered as much as the code. Drafting this case study also made the gaps obvious — where a sentence was vague, where a placeholder was hiding and where a specific fact was missing.",
       },
+      {
+        title: "AI-assisted work still needs judgement",
+        text: "AI tools helped me explore implementation options and move through revisions faster, but they did not replace the brief. The useful results came from setting clear constraints, checking changes in the browser and keeping only what served the design. The workflow was collaborative — and still required decisions at every step.",
+      },
     ],
     improvements: [
-      "Replace the remaining placeholder identity, contact details and journey milestones with real information.",
-      "Publish the source repository and deploy the site to a stable public URL.",
+      "Replace the remaining placeholder contact details, email, location and journey milestones with real information.",
+      "Deploy the site to a public URL and add the live demo link.",
       "Recapture the cover image whenever the hero copy or sculpture changes.",
       "Add new projects as they are built, with the same honest level of detail.",
       "Keep tuning performance, motion and accessibility as the site grows.",
     ],
     status: "In progress",
     statusNote:
-      "The current build runs with the full case-study format and content system in place. It is not deployed to a public URL yet, and it will keep changing as the work does.",
-    repoNote: "Repository — not public yet",
+      "The current build runs with the full case-study format, typed content system and responsive layouts in place. Some contact details and journey milestones are still being filled in, and the site will keep changing as the work does.",
+    repoUrl: "https://github.com/Hoshank1000/personal-portfolio",
     cover: {
       src: "/images/project-portfolio.webp",
       alt: "The dark hero section of this portfolio, showing the headline “I turn ideas into reality” beside an abstract metallic sculpture.",
       width: 1440,
       height: 900,
-      label: "Live capture",
-      caption: "Live capture — desktop hero",
+      label: "Build capture",
+      caption: "Current build — desktop hero",
     },
   },
 ];

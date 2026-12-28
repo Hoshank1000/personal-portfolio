@@ -144,6 +144,7 @@ Categories with an empty `skills` array stay hidden even when others are populat
   slug: "my-new-project",
   title: "My New Project",
   category: "Web App / Automation",
+  role: "Design and development",   // optional; shown in the case-study fact strip
   year: "2026",
   overview: "One or two sentences shown on the card and page header.",
   status: "In progress",            // "In progress" | "Live" | "Experiment" | "Concept"
@@ -281,7 +282,7 @@ Search for these values before deploying:
 - [ ] `siteConfig.siteUrl` — currently `"https://yourdomain.com"` (used for metadata base and canonical/OG URLs).
 - [ ] `siteConfig.location` — currently `"Your City, Country"`.
 - [ ] `socials` LinkedIn and GitHub entries — marked `placeholder` with no real URL; they render as clearly labelled, non-clickable rows until you replace `value` and `href` and delete `placeholder`.
-- [ ] `projects[0].repoNote` / `demoUrl` — no repository or live demo URL is set yet. The case study shows `repoNote` (“Repository — not public yet”) instead of a dead repository link; remove `repoNote`, add `repoUrl` once the repository is public, and add `demoUrl` once the portfolio has a live URL. (Setting both `repoUrl` and `repoNote` fails validation.)
+- [ ] `projects[0].demoUrl` — the repository link is set; add `demoUrl` once the portfolio is deployed to a public URL.
 - [ ] `projects[0].statusNote` / `improvements` — update as the project evolves.
 - [ ] `journey.ts` — chapters 01–04 are honest placeholders (`dateLabel: "Add years"` / `"Add dates"`, descriptions starting `"Placeholder —"`, `placeholder: true`). Replace `dateLabel` (or add `startDate` / `endDate` / `ongoing`), `summary`, `description` and any optional details with real information, then remove the `placeholder` flag; do not invent dates or organisations you cannot stand behind, and do not add confirmed-only fields while the flag remains. Chapters 05–06 (`Now`, `Ahead`) are real copy.
 - [ ] `skills.ts` — categories ship empty, so the Skills section and its nav entry stay hidden. Add only skills you can honestly describe and set `inNav: true` on the `skills` section entry when ready.
@@ -372,7 +373,7 @@ If you want to change the piece without touching geometry, start with `FRAME_SPE
 
 - `generateStaticParams()` emits one static page per project; `dynamicParams = false` makes unknown slugs 404 cleanly.
 - `generateMetadata()` builds per-project title, description, canonical URL, Open Graph and Twitter cards. With a cover, the image settings match the full-card layout used for the portfolio case study; without a cover, share images are omitted and the Twitter card falls back to `summary`.
-- The layout walks through: breadcrumb → title/overview/actions → cover capture (or typographic cover) → fact strip (year, status, discipline, and “Core stack” only when `tools` exists) → *The idea* → *The challenge* → *Approach* + tools & technologies → *Design decisions* → *Lessons learned* → *Status* + what I'd improve next → next-project link / all selected work and start a conversation. Each block renders only when its data is present; marks stay `01 / 01b / 02 / 03 / 04 / 05` for the full portfolio case study and renumber sequentially for partial projects.
+- The layout walks through: breadcrumb → title/overview/actions → cover capture (or typographic cover) → fact strip (year, status, role — or discipline when no `role` is set — and “Core stack” only when `tools` exists) → *The idea* → *The challenge* → *Approach* + tools & technologies → *Design decisions* → *Lessons learned* → *Status* + what I'd improve next → next-project link / all selected work and start a conversation. Each block renders only when its data is present; marks stay `01 / 01b / 02 / 03 / 04 / 05` for the full portfolio case study and renumber sequentially for partial projects.
 - Optional `repoUrl` / `demoUrl` determine which action buttons appear. `repoUrl` takes precedence over `repoNote`, and when neither is set no repository badge renders. `statusNote` is optional; the status pill always renders.
 - JSON-LD (`CreativeWork`) mirrors the visible page: `image` appears only with a cover, and `keywords` combines `tags` and `tools` when either exists.
 
