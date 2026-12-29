@@ -32,7 +32,7 @@ The first `npm run dev` or `npm run build` downloads the three Google Fonts (Spa
 - **Original 3D hero**: *The Threshold* is generated in code from extruded rounded rectangles, a faceted crimson core and an orbit ring, lit by a procedural studio environment. No model files or HDR downloads.
 - **Graceful fallbacks**: a hand-drawn SVG version of the sculpture appears instantly, then cross-fades to the live canvas when WebGL is ready. If WebGL is missing, slow, or throws, the illustration stays.
 - **Case-study system**: `/work/[slug]` is statically generated from `src/data/projects.ts`. Only six fields are required per project and every case-study block is optional, so non-coding projects fit the same model. One real project is included — this portfolio itself. Projects without a cover get a typographic fallback instead of stock imagery.
-- **Interactive journey timeline**: a sticky chapter display + accordion that supports education, work, projects and milestones, with optional dates, organisations, roles, highlights and links. Chapters without confirmed facts stay honest placeholders (no invented dates).
+- **Interactive journey timeline**: a sticky chapter display + accordion that supports education, work, projects and milestones, with optional dates, organisations, roles, highlights and links. Hoshank's chapters use confirmed details with broad date labels where exact dates are unknown; future chapters can still be added as honest placeholders (no invented dates).
 - **Beyond the Screen**: three original black-and-white SVG studies (also shipped as WebP) and three short notes about how they were made, designed to be swapped for your own.
 - **Working contact links**: `mailto:` plus placeholder LinkedIn / GitHub rows that explain what they are until you add real profile URLs. No fake contact form.
 - **Accessible navigation**: transparent-to-solid header, active-section indicator, keyboard-friendly full-screen mobile menu (focus trap, Escape to close, body scroll lock). Same-page hash links use a small `HashLink` wrapper so clicking the section you are already on (for example “Back to top” when the URL already ends in `#home`) scrolls again instead of doing nothing.
@@ -180,7 +180,7 @@ The layout alternates automatically: even-indexed projects put media on the left
 
 ### Editing the journey timeline
 
-Each entry in `src/data/journey.ts` has a stable kebab-case `id`, a `kind` (`"education" | "work" | "project" | "milestone"`), a short `stage` eyebrow, a `title`, a one-line `summary`, and a period — either a free-form `dateLabel` or a `startDate` with optional `endDate` / `ongoing: true`. Display numbers (`01`, `02`…) come from array order, so reordering or inserting entries needs no manual renumbering.
+Each entry in `src/data/journey.ts` has a stable kebab-case `id`, a `kind` (`"education" | "work" | "project" | "milestone"`), a short `stage` eyebrow, a `title`, a one-line `summary`, and a period — either a free-form `dateLabel` or a `startDate` with optional `endDate` / `ongoing: true`. Use exact structured dates where they are confirmed and a broad `dateLabel` where they are not — never guess a date. Display numbers (`01`, `02`…) come from array order, so reordering or inserting entries needs no manual renumbering.
 
 Optional fields, rendered only when present: `description` (longer story in the expanded panel), `organisation`, `role`, `highlights` (string list) and `links` (`{ label, href }` where `href` is an `https://` URL or a site path such as `"/#work"`). `getJourneyPeriod(entry)` formats the period: `dateLabel` wins; otherwise `startDate` and `endDate` join with an em dash, or `ongoing: true` shows `Present`.
 
@@ -212,7 +212,7 @@ Optional fields, rendered only when present: `description` (longer story in the 
 }
 ```
 
-**Placeholders:** chapters marked `placeholder: true` (currently 01–04) carry honest placeholder wording (`dateLabel: "Add years"` / `"Add dates"` and a `description` starting `"Placeholder —"`). They cannot carry confirmed-only fields — `organisation`, `role`, `startDate`, `endDate`, `ongoing` or `links` — until you replace the wording with real details and remove the `placeholder` flag. Validation rejects those combinations and also checks unique ids, valid kinds, `startDate` whenever `endDate`/`ongoing` is used, and links that point at known sections.
+**Placeholders:** chapters marked `placeholder: true` carry honest placeholder wording (`dateLabel: "Add years"` / `"Add dates"` and a `description` starting `"Placeholder —"`). They cannot carry confirmed-only fields — `organisation`, `role`, `startDate`, `endDate`, `ongoing` or `links` — until you replace the wording with real details and remove the `placeholder` flag. Validation rejects those combinations and also checks unique ids, valid kinds, `startDate` whenever `endDate`/`ongoing` is used, and links that point at known sections. None of the current chapters are placeholders; the flag remains available for future entries.
 
 ### Editing Explore
 
@@ -284,7 +284,7 @@ Search for these values before deploying:
 - [ ] `socials` LinkedIn and GitHub entries — marked `placeholder` with no real URL; they render as clearly labelled, non-clickable rows until you replace `value` and `href` and delete `placeholder`.
 - [ ] `projects[0].demoUrl` — the repository link is set; add `demoUrl` once the portfolio is deployed to a public URL.
 - [ ] `projects[0].statusNote` / `improvements` — update as the project evolves.
-- [ ] `journey.ts` — chapters 01–04 are honest placeholders (`dateLabel: "Add years"` / `"Add dates"`, descriptions starting `"Placeholder —"`, `placeholder: true`). Replace `dateLabel` (or add `startDate` / `endDate` / `ongoing`), `summary`, `description` and any optional details with real information, then remove the `placeholder` flag; do not invent dates or organisations you cannot stand behind, and do not add confirmed-only fields while the flag remains. Chapters 05–06 (`Now`, `Ahead`) are real copy.
+- [x] `journey.ts` — populated with confirmed education, data exploration, operations experience (September–November 2026), independent portfolio work and a forward-looking `Ahead` chapter. No placeholder entries remain; keep adding real dates and details as the story grows without inventing dates or achievements.
 - [ ] `skills.ts` — categories ship empty, so the Skills section and its nav entry stay hidden. Add only skills you can honestly describe and set `inNav: true` on the `skills` section entry when ready.
 - [ ] `siteConfig.about.portrait` — currently `null` (no image). Add a real portrait under `public/images/` and fill in `src`, `alt`, `width`, `height` and an optional `caption`.
 - [ ] `beyond.ts` — rewrite the three notes and three art plates in your own voice; swap the art if you prefer.

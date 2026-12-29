@@ -118,8 +118,9 @@ export function Journey() {
           <Reveal delay={0.14} className="lg:col-span-4 lg:pb-1">
             <p className="body-copy">
               A living timeline of how I got here and where I&apos;m pointing
-              next. No invented milestones — just the honest chapters so far,
-              with room to add real dates and details as the story unfolds.
+              next. It is an honest record of the chapters so far — education,
+              exploration, early professional exposure and the work I&apos;m
+              building now — with room to grow as the story does.
             </p>
           </Reveal>
         </div>

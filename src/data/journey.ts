@@ -1,9 +1,8 @@
 /**
  * JOURNEY TIMELINE
  * ----------------
- * Six chapters that show progression rather than only ideas: education and
- * early interests, business and finance, professional exposure, technology
- * and AI, practical experiments, and what comes next.
+ * A chronological record of Hoshank's education, exploration, early
+ * professional exposure and independent building — plus where he is heading.
  *
  * Each entry has a stable `id` (used for keys and accordion ARIA ids) and a
  * `kind` ("education" | "work" | "project" | "milestone"). Display numbers
@@ -15,14 +14,16 @@
  *   dateLabel ("Now", "Ahead", "2024 — 2025", …) OR startDate/endDate/ongoing
  *   description (longer story shown in the expanded panel)
  *
+ * Dates: use exact structured dates where they are confirmed, or a broad
+ * dateLabel where they are not — never guess a date.
+ *
  * IMPORTANT — PLACEHOLDERS:
- * Chapters marked `placeholder: true` contain no invented dates, schools,
+ * Entries marked `placeholder: true` contain no invented dates, schools,
  * employers or achievements. Their dates and descriptions are editable slots.
- * Before publishing, replace them with real information from your own life,
- * delete the "Placeholder —" wording, and remove the `placeholder` flag.
- * Validation rejects placeholder entries that also carry confirmed-only
- * details (organisation, role, start/end dates, ongoing flag or links).
- * Chapters 01–04 currently use honest placeholder wording on the site.
+ * Before publishing one, replace it with real information, delete the
+ * "Placeholder —" wording, and remove the `placeholder` flag. Validation
+ * rejects placeholder entries that also carry confirmed-only details
+ * (organisation, role, start/end dates, ongoing flag or links).
  */
 
 export const journeyKinds = [
@@ -50,7 +51,7 @@ export type JourneyEntry = {
   summary: string;
   /** Longer story revealed in the expanded accordion panel. */
   description?: string;
-  /** Free-form period override, e.g. "Now", "Ahead", "Add years". */
+  /** Free-form period override, e.g. "Now", "Ahead", "September — November 2026". */
   dateLabel?: string;
   /** Structured dates, used when `dateLabel` is omitted. */
   startDate?: string;
@@ -67,69 +68,66 @@ export type JourneyEntry = {
 
 export const journeyEntries: JourneyEntry[] = [
   {
-    id: "education-and-early-interests",
+    id: "business-and-finance-education",
     kind: "education",
-    dateLabel: "Add years",
+    dateLabel: "Undergraduate",
     stage: "Education",
-    title: "Education and early interests",
-    summary: "The subjects and questions that first held my attention.",
+    title: "Business & Finance Education",
+    summary:
+      "Building a foundation in how businesses and financial decisions work.",
     description:
-      "Placeholder — replace with your real details: what and where you studied (or your self-taught route), the subjects that caught your interest early on, and roughly when this period took place. No dates or qualifications have been assumed.",
-    placeholder: true,
+      "My formal grounding in business and finance is a BBA in Financial Investment Analysis through Delhi University School of Open Learning (DU SOL). The coursework gave me a structured way to think about how organisations operate and how financial decisions are reasoned through — and it continues to shape the questions I bring to everything else.",
+    organisation: "Delhi University School of Open Learning (DU SOL)",
+    role: "BBA (Financial Investment Analysis)",
   },
   {
-    id: "exploring-business-and-finance",
+    id: "exploring-data-and-analytical-thinking",
     kind: "milestone",
-    dateLabel: "Add years",
-    stage: "Business & finance",
-    title: "Exploring business and finance",
-    summary: "Looking at how money, value and decisions shape an organisation.",
+    dateLabel: "Self-directed",
+    stage: "Exploration",
+    title: "Exploring Data & Analytical Thinking",
+    summary:
+      "Getting curious about how data turns into useful business decisions.",
     description:
-      "Placeholder — add what actually sparked this interest and how you have pursued it so far: a course, a book, a market you follow, a small venture or a problem you noticed. Replace this text with the real story.",
-    placeholder: true,
+      "Alongside my studies, I began exploring data analytics and business-oriented tools. I worked with Excel and Power Query, had exposure to Power BI, and explored SQL and Python as part of the learning process. It was an exploratory phase rather than a finished professional skill set — a way of learning how raw information can become useful for decisions.",
+    highlights: [
+      "Worked with Excel and Power Query",
+      "Exposure to Power BI",
+      "Explored SQL and Python as part of the learning process",
+    ],
   },
   {
-    id: "how-work-really-runs",
+    id: "first-professional-experience",
     kind: "work",
-    dateLabel: "Add dates",
-    stage: "Professional exposure",
-    title: "How work really runs",
-    summary: "Teams, processes and decisions outside the classroom.",
+    dateLabel: "September — November 2026",
+    stage: "Operations",
+    title: "First Professional Experience",
+    summary: "A first look at how work moves through a real business.",
     description:
-      "Placeholder — add real professional exposure here: an internship, part-time role, shadowing, volunteering or a workplace you observed. If this chapter has not happened yet, rewrite it as a goal or remove it.",
-    placeholder: true,
+      "My first professional employment was in operations, from September to November 2026. It gave me exposure to real-world business operations — how work is coordinated, how organisational processes function in practice and how decisions move through a business. It was an early experience rather than a finished career chapter, and it gave me a clearer sense of the practical realities behind the theory.",
   },
   {
-    id: "discovering-technology-and-ai",
-    kind: "milestone",
-    dateLabel: "Add dates",
-    stage: "Technology & AI",
-    title: "Discovering technology and AI",
-    summary: "Moving from using digital tools to wondering how they are built.",
-    description:
-      "Placeholder — describe how technology and AI entered the picture: what you started learning, which tools or ideas pulled you in and what made you want to go deeper.",
-    placeholder: true,
-  },
-  {
-    id: "learning-through-practical-experiments",
+    id: "building-independently",
     kind: "project",
-    dateLabel: "Now",
-    stage: "Practical experiments",
-    title: "Learning through practical experiments",
-    summary: "Turning questions into small builds, tests and working drafts.",
+    dateLabel: "Ongoing",
+    stage: "Personal project",
+    title: "Building Independently",
+    summary:
+      "Turning what I am learning into a real, public project of my own.",
     description:
-      "This portfolio is the first public experiment: a real project used to practise design, frontend development, motion and writing about the process. Every build starts as a question worth testing, and the next experiments will be added here as they take shape.",
+      "I am building this portfolio as a self-initiated project: a professional digital presence and a place to explore frontend development, modern web technologies and AI-assisted development workflows. It is teaching me how design, technology and implementation come together, and it is still an ongoing build — not a commercial product or client engagement.",
+    links: [{ label: "Read the case study", href: "/work/this-portfolio" }],
   },
   {
-    id: "building-at-the-intersection",
+    id: "what-comes-next",
     kind: "milestone",
     dateLabel: "Ahead",
     stage: "What's next",
     title: "Building at the intersection",
     summary:
-      "Connecting business, finance, technology and AI in projects with a reason to exist.",
+      "Staying curious, building in public and getting better one project at a time.",
     description:
-      "The direction is to keep building at that intersection: practical projects that test what I am learning and show what I can do. The destination is still open. The next step is more building, better questions and honest notes on what works.",
+      "There is no fixed destination yet. The aim is to keep learning in public, let each project sharpen the next question and bring business, finance, technology and AI closer together in work that has a reason to exist.",
   },
 ];
 

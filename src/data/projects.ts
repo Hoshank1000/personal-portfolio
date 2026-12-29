@@ -153,7 +153,7 @@ export const projects: Project[] = [
       },
     ],
     improvements: [
-      "Replace the remaining placeholder contact details, email, location and journey milestones with real information.",
+      "Replace the remaining placeholder contact details, email and location with real information.",
       "Deploy the site to a public URL and add the live demo link.",
       "Recapture the cover image whenever the hero copy or sculpture changes.",
       "Add new projects as they are built, with the same honest level of detail.",
@@ -161,7 +161,7 @@ export const projects: Project[] = [
     ],
     status: "In progress",
     statusNote:
-      "The current build runs with the full case-study format, typed content system and responsive layouts in place. Some contact details and journey milestones are still being filled in, and the site will keep changing as the work does.",
+      "The current build runs with the full case-study format, typed content system and responsive layouts in place. Some contact details and location information are still placeholders, and the site will keep changing as the work does.",
     repoUrl: "https://github.com/Hoshank1000/personal-portfolio",
     cover: {
       src: "/images/project-portfolio.webp",
