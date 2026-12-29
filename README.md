@@ -34,7 +34,7 @@ The first `npm run dev` or `npm run build` downloads the three Google Fonts (Spa
 - **Case-study system**: `/work/[slug]` is statically generated from `src/data/projects.ts`. Only six fields are required per project and every case-study block is optional, so non-coding projects fit the same model. One real project is included — this portfolio itself. Projects without a cover get a typographic fallback instead of stock imagery.
 - **Interactive journey timeline**: a sticky chapter display + accordion that supports education, work, projects and milestones, with optional dates, organisations, roles, highlights and links. Hoshank's chapters use confirmed details with broad date labels where exact dates are unknown; future chapters can still be added as honest placeholders (no invented dates).
 - **Beyond the Screen**: three original black-and-white SVG studies (also shipped as WebP) that form part of the site’s visual language, paired with three personal themes about movement, curiosity, people and solitude.
-- **Working contact links**: confirmed `mailto:` email plus LinkedIn, GitHub and Instagram profile links that open in a new tab. No fake contact form.
+- **Working contact links**: confirmed Gmail compose destination for the Contact email CTA and Email row (`mailto:` remains in structured data and the mobile menu), plus LinkedIn, GitHub and Instagram profile links that open in a new tab. No fake contact form.
 - **Accessible navigation**: transparent-to-solid header, active-section indicator, keyboard-friendly full-screen mobile menu (focus trap, Escape to close, body scroll lock). Same-page hash links use a small `HashLink` wrapper so clicking the section you are already on (for example “Back to top” when the URL already ends in `#home`) scrolls again instead of doing nothing.
 - **Motion with manners**: short staged hero intro, scroll reveals, pointer-aware tilt and magnetic buttons — all disabled or softened for `prefers-reduced-motion`, and lighter on small screens.
 
@@ -244,7 +244,7 @@ It is deliberately conservative: it checks the actual content data and the secti
 - **Projects** — unique kebab-case slugs, required strings, valid status, non-empty optional arrays/notes, unique tools and tags, cover assets that exist under `public/` with positive whole dimensions and alt text, https/site-path URLs, known `/#section` references, and the `repoUrl` + `repoNote` conflict.
 - **Journey** — unique ids, valid kinds, required copy, date coherence (`dateLabel` or `startDate`; never both `endDate` and `ongoing`), placeholder restrictions, non-empty highlights, link checks with known section ids.
 - **Skills** — unique category ids, valid stages, no duplicate skill names within a category (empty categories are valid).
-- **Site, interests, themes, beyond** — required copy, unique titles/numbers/ids, hero/CTA links, social link rules (placeholder rows keep an empty `href`; active rows need `https://` or `mailto:`, and the email row must match `siteConfig.email`), portrait and art-plate assets, positive whole dimensions.
+- **Site, interests, themes, beyond** — required copy, unique titles/numbers/ids, hero/CTA links, social link rules (placeholder rows keep an empty `href`; active rows need `https://` or `mailto:`; the email row must use either `mailto:siteConfig.email` or the exact Gmail compose URL for `siteConfig.email`, and its displayed value must match `siteConfig.email`), portrait and art-plate assets, positive whole dimensions.
 
 Anchors rendered by components come from `sections.ts` via `sectionHref` / `getSection`; links stored in content data (hero CTAs, journey links, project URLs) are checked against the registry, so a `/#typo` fails the build.
 
@@ -278,7 +278,7 @@ Search for these values before deploying:
 
 - [x] `siteConfig.name` — set to `"Hoshank"` (`src/data/site.ts`); also appears in metadata and JSON-LD automatically.
 - [x] `siteConfig.wordmark` — set to `"Hoshank"` (navbar, mobile menu, footer).
-- [x] `siteConfig.email` — set to `"hoshank.builds@gmail.com"`; `socials[0]` matches.
+- [x] `siteConfig.email` — set to `"hoshank.builds@gmail.com"`; `socials[0]` displays the same address and opens Gmail compose via `emailComposeUrl` (also used by the Contact CTA).
 - [x] `siteConfig.siteUrl` — set to `"https://personal-portfolio-henna-eight-97.vercel.app"` (used for metadata base, canonical/OG URLs and JSON-LD).
 - [x] `siteConfig.location` — removed; no location is displayed anywhere on the site.
 - [x] `socials` — confirmed Email, LinkedIn, GitHub and Instagram entries with real destinations and no placeholder rows.

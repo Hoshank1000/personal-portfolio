@@ -3,7 +3,7 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getSection } from "@/data/sections";
-import { siteConfig, type SocialLink } from "@/data/site";
+import { emailComposeUrl, siteConfig, type SocialLink } from "@/data/site";
 import { formatIndex } from "@/lib/utils";
 
 const { contact, status } = siteConfig;
@@ -24,15 +24,13 @@ const headlineLines = contact.headlineLines.map((line) => {
  * --------------------
  * A single, focused invitation:
  * - Oversized headline with the exact supporting line from the brief.
- * - A large crimson email block that wipes to ivory on hover and follows the
- *   pointer very slightly via <MagneticButton>.
+ * - A large crimson email block that opens Gmail compose, wipes to ivory on
+ *   hover and follows the pointer very slightly via <MagneticButton>.
  * - Direct contact rows (Email / LinkedIn / GitHub / Instagram) that always
  *   show where they lead. External links open in a new tab; there are no
  *   dead links or fake form endpoints.
  */
 export function Contact() {
-  const emailHref = `mailto:${siteConfig.email}`;
-
   return (
     <section
       id={section.id}
@@ -80,7 +78,7 @@ export function Contact() {
             <Reveal y={30}>
               <MagneticButton className="w-full" strength={0.07}>
                 <a
-                  href={emailHref}
+                  href={emailComposeUrl}
                   className="cta-block group"
                   aria-label={`Email ${siteConfig.name} at ${siteConfig.email}`}
                 >

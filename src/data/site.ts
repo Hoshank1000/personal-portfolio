@@ -34,6 +34,14 @@ export type SocialLink = {
   placeholder?: boolean;
 };
 
+/**
+ * Gmail compose destination for the Contact email click targets (the primary
+ * CTA and the Email row). Kept separate from siteConfig.email so structured
+ * data and the mobile menu can keep a real mailto: address.
+ */
+export const emailComposeUrl =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=hoshank.builds@gmail.com";
+
 export const siteConfig = {
   /** Shown in metadata, the footer and the introduction. */
   name: "Hoshank",
@@ -104,18 +112,18 @@ export const siteConfig = {
   },
 
   /**
-   * Contact rows, in display order. Email uses a mailto: link; profile rows
-   * use their full https:// URLs and open in a new tab. A future row without a
-   * confirmed profile should stay marked `placeholder: true` with an empty
-   * `href` so it renders clearly labelled and non-clickable instead of linking
-   * to an unconfirmed account.
+   * Contact rows, in display order. Email opens Gmail compose for
+   * siteConfig.email; profile rows use their full https:// URLs and open in a
+   * new tab. A future row without a confirmed profile should stay marked
+   * `placeholder: true` with an empty `href` so it renders clearly labelled and
+   * non-clickable instead of linking to an unconfirmed account.
    */
   socials: [
     {
       id: "email",
       label: "Email",
       value: "hoshank.builds@gmail.com",
-      href: "mailto:hoshank.builds@gmail.com",
+      href: emailComposeUrl,
       external: false,
     },
     {

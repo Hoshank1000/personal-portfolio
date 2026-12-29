@@ -664,13 +664,21 @@ function validateSite(errors: string[]): void {
     }
 
     if (social.id === "email") {
-      if (!MAILTO_PATTERN.test(social.href)) {
-        errors.push(`${label}.href must be a valid mailto: link.`);
-      } else if (social.href !== `mailto:${siteConfig.email}`) {
+      const mailtoHref = `mailto:${siteConfig.email}`;
+      const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${siteConfig.email}`;
+
+      if (social.href.startsWith("mailto:")) {
+        if (!MAILTO_PATTERN.test(social.href)) {
+          errors.push(`${label}.href must be a valid mailto: link.`);
+        } else if (social.href !== mailtoHref) {
+          errors.push(`${label}.href must match "${mailtoHref}".`);
+        }
+      } else if (social.href !== gmailComposeHref) {
         errors.push(
-          `${label}.href must match "mailto:${siteConfig.email}".`,
+          `${label}.href must be "${mailtoHref}" or the exact Gmail compose link "${gmailComposeHref}".`,
         );
       }
+
       if (social.value !== siteConfig.email) {
         errors.push(`${label}.value must match siteConfig.email.`);
       }
