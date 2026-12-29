@@ -4,7 +4,7 @@ A cinematic, editorial personal portfolio built from scratch with **Next.js (App
 
 The concept is **“Field Notes from an Unfinished System”**: near-black surfaces, sharp editorial typography, restrained crimson light, and one original procedural sculpture — *The Threshold* — anchoring the hero. The site is designed to grow with you: every section reads its repeatable content from small, typed data files, and adding a project automatically creates its case-study page.
 
-> **Before you publish:** the site ships with clearly marked placeholders (name, email, social URLs, copy and artwork). See [Placeholder checklist](#placeholder-checklist) for the full list of things to replace.
+> **Before you publish:** a few optional placeholders remain (portrait, skills, copy and artwork). See [Placeholder checklist](#placeholder-checklist) for the full list of things to replace.
 
 ---
 
@@ -34,7 +34,7 @@ The first `npm run dev` or `npm run build` downloads the three Google Fonts (Spa
 - **Case-study system**: `/work/[slug]` is statically generated from `src/data/projects.ts`. Only six fields are required per project and every case-study block is optional, so non-coding projects fit the same model. One real project is included — this portfolio itself. Projects without a cover get a typographic fallback instead of stock imagery.
 - **Interactive journey timeline**: a sticky chapter display + accordion that supports education, work, projects and milestones, with optional dates, organisations, roles, highlights and links. Hoshank's chapters use confirmed details with broad date labels where exact dates are unknown; future chapters can still be added as honest placeholders (no invented dates).
 - **Beyond the Screen**: three original black-and-white SVG studies (also shipped as WebP) that form part of the site’s visual language, paired with three personal themes about movement, curiosity, people and solitude.
-- **Working contact links**: `mailto:` plus placeholder LinkedIn / GitHub rows that explain what they are until you add real profile URLs. No fake contact form.
+- **Working contact links**: confirmed `mailto:` email plus LinkedIn, GitHub and Instagram profile links that open in a new tab. No fake contact form.
 - **Accessible navigation**: transparent-to-solid header, active-section indicator, keyboard-friendly full-screen mobile menu (focus trap, Escape to close, body scroll lock). Same-page hash links use a small `HashLink` wrapper so clicking the section you are already on (for example “Back to top” when the URL already ends in `#home`) scrolls again instead of doing nothing.
 - **Motion with manners**: short staged hero intro, scroll reveals, pointer-aware tilt and magnetic buttons — all disabled or softened for `prefers-reduced-motion`, and lighter on small screens.
 
@@ -90,7 +90,7 @@ Repeatable content, links and copy blocks live in `src/data/`. The table below s
 | File | Controls |
 | --- | --- |
 | `src/data/sections.ts` | Single source of truth for homepage sections: order, DOM `id`, `number` (or `null`), eyebrow `label`, navbar `navLabel` / `inNav`, landmark `ariaLabel`; exports `navSections`, `numberedSections`, `sectionHref(id)` and `getSection(id)` |
-| `src/data/site.ts` | Name, wordmark, email, location, site URL, hero headline/body/CTAs, status labels, About paragraphs/focus/optional portrait, Contact copy and social links |
+| `src/data/site.ts` | Name, wordmark, email, site URL, hero headline/body/CTAs, status labels, About paragraphs/focus/optional portrait, Contact copy and social links |
 | `src/data/interests.ts` | Explore panels (title, kicker, description, areas, illustration type) |
 | `src/data/skills.ts` | Optional Skills categories and plain-language stages (ships empty) |
 | `src/data/projects.ts` | Every project card and case-study page (only six fields are required; everything else is optional) |
@@ -244,7 +244,7 @@ It is deliberately conservative: it checks the actual content data and the secti
 - **Projects** — unique kebab-case slugs, required strings, valid status, non-empty optional arrays/notes, unique tools and tags, cover assets that exist under `public/` with positive whole dimensions and alt text, https/site-path URLs, known `/#section` references, and the `repoUrl` + `repoNote` conflict.
 - **Journey** — unique ids, valid kinds, required copy, date coherence (`dateLabel` or `startDate`; never both `endDate` and `ongoing`), placeholder restrictions, non-empty highlights, link checks with known section ids.
 - **Skills** — unique category ids, valid stages, no duplicate skill names within a category (empty categories are valid).
-- **Site, interests, themes, beyond** — required copy, unique titles/numbers/ids, hero/CTA links, social link rules (placeholder rows keep an empty `href`; active rows need `https://` or `mailto:`), portrait and art-plate assets, positive whole dimensions.
+- **Site, interests, themes, beyond** — required copy, unique titles/numbers/ids, hero/CTA links, social link rules (placeholder rows keep an empty `href`; active rows need `https://` or `mailto:`, and the email row must match `siteConfig.email`), portrait and art-plate assets, positive whole dimensions.
 
 Anchors rendered by components come from `sections.ts` via `sectionHref` / `getSection`; links stored in content data (hero CTAs, journey links, project URLs) are checked against the registry, so a `/#typo` fails the build.
 
@@ -278,17 +278,17 @@ Search for these values before deploying:
 
 - [x] `siteConfig.name` — set to `"Hoshank"` (`src/data/site.ts`); also appears in metadata and JSON-LD automatically.
 - [x] `siteConfig.wordmark` — set to `"Hoshank"` (navbar, mobile menu, footer).
-- [ ] `siteConfig.email` — currently `"hello@yourdomain.com"`; update `socials[0]` in the same file to match.
-- [ ] `siteConfig.siteUrl` — currently `"https://yourdomain.com"` (used for metadata base and canonical/OG URLs).
-- [ ] `siteConfig.location` — currently `"Your City, Country"`.
-- [ ] `socials` LinkedIn and GitHub entries — marked `placeholder` with no real URL; they render as clearly labelled, non-clickable rows until you replace `value` and `href` and delete `placeholder`.
+- [x] `siteConfig.email` — set to `"hoshank.builds@gmail.com"`; `socials[0]` matches.
+- [x] `siteConfig.siteUrl` — set to `"https://personal-portfolio-henna-eight-97.vercel.app"` (used for metadata base, canonical/OG URLs and JSON-LD).
+- [x] `siteConfig.location` — removed; no location is displayed anywhere on the site.
+- [x] `socials` — confirmed Email, LinkedIn, GitHub and Instagram entries with real destinations and no placeholder rows.
 - [ ] `projects[0].demoUrl` — the repository link is set; add `demoUrl` once the portfolio is deployed to a public URL.
 - [ ] `projects[0].statusNote` / `improvements` — update as the project evolves.
 - [x] `journey.ts` — populated with confirmed education, data exploration, operations experience (September–November 2026), independent portfolio work and a forward-looking `Ahead` chapter. No placeholder entries remain; keep adding real dates and details as the story grows without inventing dates or achievements.
 - [ ] `skills.ts` — categories ship empty, so the Skills section and its nav entry stay hidden. Add only skills you can honestly describe and set `inNav: true` on the `skills` section entry when ready.
 - [ ] `siteConfig.about.portrait` — currently `null` (no image). Add a real portrait under `public/images/` and fill in `src`, `alt`, `width`, `height` and an optional `caption`.
 - [ ] `beyond.ts` — rewrite the three notes and three art plates in your own voice; swap the art if you prefer.
-- [ ] `site.ts` hero/About/Contact copy — written to be true for a generic curious builder; tune it to your actual story.
+- [x] `site.ts` hero/About/Contact copy — personalised for Hoshank; Contact copy confirmed and preserved.
 - [ ] `public/images/project-portfolio.webp` — recapture after your changes.
 - [ ] Browser tab icon (`src/app/icon.svg`) is a neutral crimson/ivory mark; adjust or replace if you have a personal monogram.
 

@@ -1,8 +1,7 @@
 /**
  * GLOBAL SITE CONTENT
  * -------------------
- * This is the first file to edit when making the site yours.
- * Replace the placeholder name, email, location, profile links and copy below.
+ * Hoshank's identity, contact details, profile links and site copy live here.
  * Layout and styling live in components — words live here.
  */
 
@@ -20,7 +19,7 @@ export type AboutPortrait = {
 };
 
 export type SocialLink = {
-  id: "email" | "linkedin" | "github";
+  id: "email" | "linkedin" | "github" | "instagram";
   label: string;
   value: string;
   href: string;
@@ -40,10 +39,8 @@ export const siteConfig = {
   name: "Hoshank",
   /** Wordmark shown in the navigation and footer. */
   wordmark: "Hoshank",
-  /** Replace with your real domain before deploying. */
-  siteUrl: "https://yourdomain.com",
-  email: "hello@yourdomain.com",
-  location: "Your City, Country",
+  siteUrl: "https://personal-portfolio-henna-eight-97.vercel.app",
+  email: "hoshank.builds@gmail.com",
   description:
     "The personal portfolio of Hoshank — a multidisciplinary learner exploring the intersection of business, finance, technology, AI, creativity and entrepreneurship through practical projects.",
 
@@ -107,34 +104,40 @@ export const siteConfig = {
   },
 
   /**
-   * Contact rows. The email is a mailto link; the LinkedIn and GitHub rows are
-   * marked `placeholder` with no real URL yet, so they render as clearly
-   * labelled, non-clickable rows instead of fake profiles. To activate one,
-   * replace `value` and `href` with your real profile and delete `placeholder`.
+   * Contact rows, in display order. Email uses a mailto: link; profile rows
+   * use their full https:// URLs and open in a new tab. A future row without a
+   * confirmed profile should stay marked `placeholder: true` with an empty
+   * `href` so it renders clearly labelled and non-clickable instead of linking
+   * to an unconfirmed account.
    */
   socials: [
     {
       id: "email",
       label: "Email",
-      value: "hello@yourdomain.com",
-      href: "mailto:hello@yourdomain.com",
+      value: "hoshank.builds@gmail.com",
+      href: "mailto:hoshank.builds@gmail.com",
       external: false,
     },
     {
       id: "linkedin",
       label: "LinkedIn",
-      value: "Add your profile URL",
-      href: "",
+      value: "linkedin.com/in/hoshank-kashyap-a72a802b9",
+      href: "https://www.linkedin.com/in/hoshank-kashyap-a72a802b9/",
       external: true,
-      placeholder: true,
     },
     {
       id: "github",
       label: "GitHub",
-      value: "Add your profile URL",
-      href: "",
+      value: "github.com/Hoshank1000",
+      href: "https://github.com/Hoshank1000",
       external: true,
-      placeholder: true,
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      value: "instagram.com/notyet.hshnk",
+      href: "https://www.instagram.com/notyet.hshnk/",
+      external: true,
     },
   ] satisfies SocialLink[],
 } as const;

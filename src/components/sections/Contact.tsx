@@ -3,10 +3,11 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getSection } from "@/data/sections";
-import { siteConfig } from "@/data/site";
+import { siteConfig, type SocialLink } from "@/data/site";
 import { formatIndex } from "@/lib/utils";
 
-const { contact, socials, status, location } = siteConfig;
+const { contact, status } = siteConfig;
+const socials: readonly SocialLink[] = siteConfig.socials;
 const section = getSection("contact");
 
 // "MATTER." ends with the period we want to highlight in crimson.
@@ -25,7 +26,7 @@ const headlineLines = contact.headlineLines.map((line) => {
  * - Oversized headline with the exact supporting line from the brief.
  * - A large crimson email block that wipes to ivory on hover and follows the
  *   pointer very slightly via <MagneticButton>.
- * - Three unambiguous contact rows (Email / LinkedIn / GitHub) that always
+ * - Direct contact rows (Email / LinkedIn / GitHub / Instagram) that always
  *   show where they lead. External links open in a new tab; there are no
  *   dead links or fake form endpoints.
  */
@@ -69,14 +70,13 @@ export function Contact() {
                   {status.label}
                 </span>
               </span>
-              <span className="meta text-[0.625rem] text-ash-ink">{location}</span>
             </div>
           </Reveal>
         </div>
 
         <div className="mt-14 grid gap-10 md:mt-20 lg:grid-cols-12 lg:gap-12">
           {/* Primary call to action */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal y={30}>
               <MagneticButton className="w-full" strength={0.07}>
                 <a
@@ -115,7 +115,7 @@ export function Contact() {
           </div>
 
           {/* Direct contact rows */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal delay={0.12}>
               <p className="meta text-[0.625rem] text-ash-ink">
                 Or find me elsewhere

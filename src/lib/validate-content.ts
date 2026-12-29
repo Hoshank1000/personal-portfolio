@@ -562,7 +562,6 @@ function validateSite(errors: string[]): void {
   checkString(siteConfig.name, "siteConfig.name", errors);
   checkString(siteConfig.wordmark, "siteConfig.wordmark", errors);
   checkString(siteConfig.description, "siteConfig.description", errors);
-  checkString(siteConfig.location, "siteConfig.location", errors);
 
   if (!isHttpsUrl(siteConfig.siteUrl)) {
     errors.push("siteConfig.siteUrl must be a valid https:// URL.");
@@ -667,6 +666,13 @@ function validateSite(errors: string[]): void {
     if (social.id === "email") {
       if (!MAILTO_PATTERN.test(social.href)) {
         errors.push(`${label}.href must be a valid mailto: link.`);
+      } else if (social.href !== `mailto:${siteConfig.email}`) {
+        errors.push(
+          `${label}.href must match "mailto:${siteConfig.email}".`,
+        );
+      }
+      if (social.value !== siteConfig.email) {
+        errors.push(`${label}.value must match siteConfig.email.`);
       }
     } else if (!isHttpsUrl(social.href)) {
       errors.push(`${label}.href must be a valid https:// URL.`);
