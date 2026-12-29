@@ -33,7 +33,7 @@ The first `npm run dev` or `npm run build` downloads the three Google Fonts (Spa
 - **Graceful fallbacks**: a hand-drawn SVG version of the sculpture appears instantly, then cross-fades to the live canvas when WebGL is ready. If WebGL is missing, slow, or throws, the illustration stays.
 - **Case-study system**: `/work/[slug]` is statically generated from `src/data/projects.ts`. Only six fields are required per project and every case-study block is optional, so non-coding projects fit the same model. One real project is included — this portfolio itself. Projects without a cover get a typographic fallback instead of stock imagery.
 - **Interactive journey timeline**: a sticky chapter display + accordion that supports education, work, projects and milestones, with optional dates, organisations, roles, highlights and links. Hoshank's chapters use confirmed details with broad date labels where exact dates are unknown; future chapters can still be added as honest placeholders (no invented dates).
-- **Beyond the Screen**: three original black-and-white SVG studies (also shipped as WebP) and three short notes about how they were made, designed to be swapped for your own.
+- **Beyond the Screen**: three original black-and-white SVG studies (also shipped as WebP) that form part of the site’s visual language, paired with three personal themes about movement, curiosity, people and solitude.
 - **Working contact links**: `mailto:` plus placeholder LinkedIn / GitHub rows that explain what they are until you add real profile URLs. No fake contact form.
 - **Accessible navigation**: transparent-to-solid header, active-section indicator, keyboard-friendly full-screen mobile menu (focus trap, Escape to close, body scroll lock). Same-page hash links use a small `HashLink` wrapper so clicking the section you are already on (for example “Back to top” when the URL already ends in `#home`) scrolls again instead of doing nothing.
 - **Motion with manners**: short staged hero intro, scroll reveals, pointer-aware tilt and magnetic buttons — all disabled or softened for `prefers-reduced-motion`, and lighter on small screens.
@@ -257,7 +257,7 @@ The three plates are original abstract studies, not stock photos and not pretend
 - If you change dimensions or add a plate, update `beyondPlates` in `src/data/beyond.ts` and the layout lists at the top of `src/components/sections/BeyondScreen.tsx`.
 - To use your own photography instead, overwrite the WebP files and update the `alt` and `caption` fields in `beyond.ts`.
 
-The `beyondNotes` array in `src/data/beyond.ts` holds three short notes about how the plates were made. Rewrite them in your own voice, or add your own off-screen activity notes by extending `BeyondScreen.tsx`.
+The `beyondNotes` array in `src/data/beyond.ts` holds three personal themes shown under `/ OUTSIDE THE ROUTINE` — movement, spontaneous curiosity, and people and solitude. The third note separates its two paragraphs with a blank line (`\n\n`). The plates remain abstract visual studies rather than photographs of personal experiences, so their captions describe the compositions.
 
 `npm run artwork` uses `sharp` (installed as part of the Next.js image toolchain). If it is ever missing, run `npm install --save-dev sharp`.
 

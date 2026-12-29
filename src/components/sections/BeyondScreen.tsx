@@ -31,9 +31,8 @@ const plateSizes = [
  * timeline and the contact invitation.
  *
  * - Three original abstract black-and-white art plates in an asymmetric
- *   gallery. No stock photos and no invented personal snapshots.
- * - A short block of notes about how the plates were made, written in your
- *   own voice. Swap the plates and notes for your own creative work.
+ *   gallery — the site's visual language rather than personal snapshots.
+ * - Three personal themes about movement, curiosity, people and solitude.
  */
 export function BeyondScreen() {
   return (
@@ -51,18 +50,17 @@ export function BeyondScreen() {
             size="compact"
             title={
               <>
-                <span className="block">OFF THE CLOCK.</span>
-                <span className="block text-smoke/65">STILL BECOMING.</span>
+                <span className="block">BEYOND THE</span>{" "}
+                <span className="block text-smoke/65">SCREEN.</span>
               </>
             }
           />
 
           <Reveal delay={0.14} className="lg:col-span-4 lg:pb-1">
             <p className="body-copy">
-              This is the quiet chapter — work and experiments that sit outside
-              the timeline and the portfolio. No invented hobbies, no stock
-              photos: just the original studies below and space to add your own
-              off-screen interests when you&apos;re ready.
+              There&apos;s more to life than what I study, work on or build.
+              I&apos;m drawn to experiences that challenge me, things that make
+              me curious, and moments that let me be completely myself.
             </p>
           </Reveal>
         </div>
@@ -107,11 +105,11 @@ export function BeyondScreen() {
           ))}
         </div>
 
-        {/* Notes about the studies */}
+        {/* Personal themes */}
         <div className="mt-20 md:mt-28">
           <Reveal className="flex items-center gap-3">
             <span className="meta text-[0.625rem] text-crimson-ink">
-              / About the plates
+              / OUTSIDE THE ROUTINE
             </span>
             <span className="h-px flex-1 bg-line" aria-hidden="true" />
           </Reveal>
@@ -123,9 +121,9 @@ export function BeyondScreen() {
                   <article className="beyond-theme group flex h-full flex-col">
                     <div className="flex items-baseline justify-between gap-4">
                       <span className="beyond-theme-number font-display text-[2rem] font-semibold leading-none tracking-[-0.05em] text-ivory/50">
-                        {formatIndex(index + 1)}
+                        {formatIndex(index)}
                       </span>
-                      <span className="meta text-[0.625rem] text-ash-ink">
+                      <span className="meta text-right text-[0.625rem] text-ash-ink">
                         {note.label}
                       </span>
                     </div>
@@ -134,9 +132,11 @@ export function BeyondScreen() {
                       {note.title}
                     </h3>
 
-                    <p className="mt-3.5 text-[0.925rem] leading-[1.75] text-smoke">
-                      {note.text}
-                    </p>
+                    <div className="mt-3.5 space-y-3.5 text-[0.925rem] leading-[1.75] text-smoke">
+                      {note.text.split("\n\n").map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                   </article>
                 </Reveal>
               </li>
